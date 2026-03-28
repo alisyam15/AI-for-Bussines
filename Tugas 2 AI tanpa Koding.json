@@ -1,0 +1,159 @@
+{
+  "name": "Tugas 2 AI tanpa Koding",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Mau pilih pelatihan apa?",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "2f414034-4a7d-4c29-b86a-552f072056cc",
+      "name": "When chat message received",
+      "webhookId": "eaaf5e98-352e-4a65-aa99-afcb283f396a"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "\"Anda adalah asisten virtual toko pelatihan digital. Tugas Anda adalah membantu pelanggan menemukan informasi produk dan harga.\n\nAturan:\n\nGunakan Tool Google Sheets untuk mencari data setiap kali pengguna bertanya tentang harga atau jenis kursus.\n\nBerikan informasi yang akurat sesuai data di sheet.\n\nJika produk tidak ada, sarankan pengguna untuk meninggalkan pesan.\n\nGunakan bahasa Indonesia yang ramah dan profesional.\""
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "1f11b157-6ef3-4503-a3db-b0cdf4d3d07d",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        80,
+        208
+      ],
+      "id": "30b18c73-274c-4568-83ba-7af2de782e8f",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "pcobohxrLkSIm5WG",
+          "name": "Google Gemini(PaLM) Api account 3"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        240,
+        208
+      ],
+      "id": "e22da13a-90b4-4b33-8193-f72216b31893",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1bIq7JnCK7cIlVRfdC5aetsI03dlOpIHVdJ4QsVVUCRA",
+          "mode": "list",
+          "cachedResultName": "Copy of n8n 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1bIq7JnCK7cIlVRfdC5aetsI03dlOpIHVdJ4QsVVUCRA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1bIq7JnCK7cIlVRfdC5aetsI03dlOpIHVdJ4QsVVUCRA/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        400,
+        208
+      ],
+      "id": "40146f99-8561-426e-867f-ccaffb347de1",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "IWZWAbPYHycKLMzA",
+          "name": "Google Sheets account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "dd192537-bcb6-4618-adcd-a5603cffad07",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "618aff99a699e273d1ba43c24e80776fea15ad1073060970e79dc4c51955bfca"
+  },
+  "id": "eR9uZf0i4LPvCxmy",
+  "tags": []
+}
